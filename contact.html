@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — NKDermaTech PLAMI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="/Users/enochkim/Desktop/DermaTech/nkdtlogo.png" alt="NKDermaTech logo"><span class="brand-name">NKDermaTech</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="technology.html">Technology</a>
+        <a href="benefits.html">Benefits</a>
+        <a href="career.html">Career & ROI</a>
+        <a href="pricing.html">Pricing & Financing</a>
+        <a href="contact.html" class="action-btn">Contact</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> › Contact</div>
+        <h2>Get in Touch</h2>
+        <p class="sub">Ask about demos, training, or financing. We’ll reply within one business day.</p>
+        <div class="card">
+          <form id="contactForm" class="stack-16" novalidate>
+            <div class="grid cols-2">
+              <div><label for="name" class="small">Name</label><input id="name" required style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"></div>
+              <div><label for="email" class="small">Email</label><input id="email" type="email" required style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"></div>
+            </div>
+            <div><label for="message" class="small">Message</label><textarea id="message" rows="5" required style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"></textarea></div>
+            <button type="submit" class="cta">Send Message</button>
+            <p id="formResponse" class="small"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© 2025 NKDermaTech. All rights reserved.</p></div></footer>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const msg=document.getElementById('message').value.trim();
+      const r=document.getElementById('formResponse');
+      if(name&&email&&msg){r.style.color='var(--accent)';r.textContent="Thank you! We'll be in touch soon.";this.reset();}
+      else{r.style.color='crimson';r.textContent='Please fill out all fields.'}
+    });
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>
